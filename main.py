@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 load_dotenv()
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
@@ -29,7 +30,9 @@ En 2002, Musk fonde SpaceX, un fabricant aérospatial et une société de servic
         template=summary_template
     )
 
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    # Use Ollama for local models like Gemma (OpenAI API doesn't have gemma3:270m)
+    llm = ChatOllama(model="gemma3:270m", temperature=0)
+    # llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)  # for OpenAI API
 
     chain = summary_prompt_template | llm
 
